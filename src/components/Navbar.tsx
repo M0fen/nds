@@ -27,15 +27,35 @@ export default function Navbar() {
 
           {/* Logo container (centered on mobile, left on desktop) */}
           <Link href="/" className="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 md:flex-none flex items-center justify-center">
-            {/* Mobile Logo (Static) */}
-            <Image 
-              src="/logo.png" 
-              alt="Never Die Logo" 
-              width={538} 
-              height={664} 
-              className="h-10 w-auto object-contain drop-shadow-[0_2px_12px_rgba(230,0,126,0.4)] md:hidden"
-              priority
-            />
+            {/* Mobile Logo (Animated Kickflip 3D) */}
+            <motion.div
+              className="md:hidden h-10 w-auto origin-center"
+              initial={{ scale: 0.2, y: 20, opacity: 0, rotateY: 0 }}
+              animate={{ 
+                scale: [0.2, 1, 1.3, 1], 
+                y: [20, 0, -25, 0], 
+                opacity: [0, 1, 1, 1],
+                rotateY: [0, 0, 360] 
+              }}
+              transition={{
+                scale: { duration: 0.7, times: [0, 0.4, 0.7, 1], ease: ["easeIn", "circOut", "circIn"] },
+                y: { duration: 0.7, times: [0, 0.4, 0.7, 1], ease: ["linear", "circOut", "circIn"] },
+                opacity: { duration: 0.3 },
+                rotateY: { duration: 0.7, times: [0, 0.4, 1], ease: ["linear", "easeInOut"] }
+              }}
+              onAnimationComplete={() => {
+                triggerLandingShake();
+              }}
+            >
+              <Image 
+                src="/logo.png" 
+                alt="Never Die Logo" 
+                width={538} 
+                height={664} 
+                className="h-full w-auto object-contain drop-shadow-[0_2px_12px_rgba(230,0,126,0.4)]"
+                priority
+              />
+            </motion.div>
             {/* Desktop Logo (Animated Kickflip) */}
             <motion.div
               className="hidden md:block h-16 w-auto origin-center"
