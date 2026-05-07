@@ -35,6 +35,10 @@ export const metadata: Metadata = {
     "ropa skate",
     "calzado skate",
   ],
+  icons: {
+    icon: "/logo.png",
+    apple: "/logo.png",
+  },
 };
 
 export default function RootLayout({
